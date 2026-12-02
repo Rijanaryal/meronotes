@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101827">
+    <meta name="description" content="Your personal, organised BSCSIT exam revision space.">
+    <title>StudyNest - Your BSCSIT Notes</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="reader.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div id="access-root"></div>
+    <main class="app dark" id="app" inert>
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">✦</div>
+          <div><b>StudyNest</b><small>BSCSIT STUDY SPACE</small></div>
+          <button class="mobile-close icon-btn" data-action="close-menu" aria-label="Close menu">×</button>
+        </div>
+        <div class="side-label">YOUR WORKSPACE</div>
+        <div class="nav-link selected"><span aria-hidden="true">▤</span> My study notes <span class="nav-count" id="nav-count">0</span></div>
+        <div class="side-label subjects-label">SUBJECTS</div>
+        <nav id="subject-nav" aria-label="Subjects"></nav>
+        <div class="side-label important-label"><span aria-hidden="true">★</span> IMPORTANT QUESTIONS</div>
+        <nav class="important-subjects" id="important-nav" aria-label="Important questions"></nav>
+        <div class="sidebar-bottom">
+          <div class="sync-card">
+            <div class="sync-icon" aria-hidden="true">▣</div>
+            <div><b id="storage-title">Shared vault</b><small id="storage-status">Waiting for server...</small></div>
+          </div>
+          <div class="profile-row">
+            <div class="avatar" aria-hidden="true">S</div>
+            <div class="profile-info"><b>Shared StudyNest vault</b><small>Use the same code on every device</small></div>
+          </div>
+          <div class="local-backup-actions">
+            <button class="secondary-btn" data-action="export-notes">Export</button>
+            <button class="secondary-btn" data-action="choose-import">Import</button>
+            <input id="backup-file" type="file" accept="application/json,.json" hidden>
+          </div>
+        </div>
+      </aside>
+      <button class="scrim" data-action="close-menu" aria-label="Close navigation" hidden></button>
+      <section class="main-area">
+        <header class="topbar">
+          <div class="top-left">
+            <button class="icon-btn mobile-menu" data-action="open-menu" aria-label="Open menu">☰</button>
+            <div class="crumb">Workspace <span>/</span> <b id="current-subject">Mathematics</b></div>
+          </div>
+          <div class="top-actions">
+            <div class="secure"><span aria-hidden="true">●</span> Shared across devices</div>
+            <button class="icon-btn" data-action="toggle-theme" title="Toggle theme" aria-label="Toggle theme"><span id="theme-icon">☼</span></button>
+            <button class="account-btn" data-action="lock-notes" aria-label="Lock notes and require the access code"><span aria-hidden="true">▣</span> Code: lock</button>
+          </div>
+        </header>
+        <div class="content">
+          <section class="welcome">
+            <div><div class="eyebrow">YOUR PERSONAL REVISION LIBRARY</div><h1>Learn it. Save it. <span>Own the exam.</span></h1><p>One calm place for every question, answer and last-minute revision.</p></div>
+            <div class="welcome-mark" aria-hidden="true"><span class="welcome-star">✦</span><span>BSCSIT</span></div>
+          </section>
+          <div class="stats">
+            <div class="stat"><div class="stat-icon purple" aria-hidden="true">▤</div><div><b id="total-count">0</b><small>Total notes</small></div></div>
+            <div class="stat"><div class="stat-icon blue" aria-hidden="true">▦</div><div><b id="subject-count">5</b><small>Subjects</small></div></div>
+            <div class="stat"><div class="stat-icon gold" aria-hidden="true">★</div><div><b id="priority-count">0</b><small>Priority notes</small></div></div>
+          </div>
+          <div class="section-heading">
+            <div><div class="eyebrow">YOUR COLLECTION</div><h2 id="subject-heading">Mathematics</h2><p>Keep your learning organised, one answer at a time.</p></div>
+            <button class="primary-btn" data-action="new-note"><span aria-hidden="true">＋</span> Add a note</button>
+          </div>
+          <div class="toolbar">
+            <div class="searchbox"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search questions, topics or answers..." autocomplete="off"><button data-action="clear-search" aria-label="Clear search" hidden>×</button></div>
+            <div class="filter-wrap"><span aria-hidden="true">☷</span><select id="category-filter" aria-label="Filter by category"><option value="All">All</option><option value="Priority">Important questions</option><option>Question 1</option><option>Question 2</option><option>Important</option><option>Very Important</option><option>Frequently Asked</option><option>General</option><option>Short Notes</option></select></div>
+          </div>
+          <div class="notes-meta"><span id="notes-meta">0 notes in Mathematics</span><span>Sorted by recently updated</span></div>
+          <div class="notes-grid" id="notes-grid"></div>
+          <div class="empty-state" id="empty-state">
+            <div class="empty-icon" aria-hidden="true">▤</div>
+            <h3 id="empty-title">Your Mathematics notebook is ready</h3>
+            <p id="empty-copy">Start by adding a question and its answer. Your revision library grows from here.</p>
+            <button class="primary-btn" data-action="new-note"><span aria-hidden="true">＋</span> Create your first note</button>
+          </div>
+          <footer class="footer"><span>StudyNest <span class="footer-dot">•</span> Made for your BSCSIT journey</span><span>Stay curious. Keep revising.</span></footer>
+        </div>
+      </section>
+    </main>
+    <div id="modal-root"></div>
+    <div id="toast-root"></div>
+  </body>
+</html>
